@@ -1,4 +1,7 @@
-# API CRUD de Libros de Ciencia Ficción (FastAPI + Docker)
+﻿# API CRUD de Libros de Ciencia Ficción (FastAPI + Docker)
+
+![CI](https://github.com/RaulMartin76/PracticaPontia-Docker-y-virtualizacion/actions/workflows/ci.yml/badge.svg)
+![License](https://img.shields.io/badge/license-MIT-green)
 
 Práctica de **Virtualización y Docker** con una API REST CRUD construida en **FastAPI**, conectada a **PostgreSQL** mediante **Docker Compose**, con persistencia en volumen nombrado, red personalizada, validación estricta y logging.
 
@@ -12,6 +15,7 @@ Práctica de **Virtualización y Docker** con una API REST CRUD construida en **
 
 ```text
 .
+├── .github/workflows/ci.yml  # CI: build de la imagen en cada push/PR
 ├── app/
 │   ├── database.py   # Conexión SQLAlchemy a PostgreSQL
 │   ├── main.py       # Endpoints REST, logging y manejo de errores
@@ -19,11 +23,16 @@ Práctica de **Virtualización y Docker** con una API REST CRUD construida en **
 │   └── schemas.py    # Validación estricta con Pydantic (422)
 ├── Dockerfile
 ├── docker-compose.yml
+├── LICENSE
 ├── requirements.txt
 ├── .dockerignore
 ├── .gitignore
 └── README.md
 ```
+
+## Integración continua
+
+Cada `push` a `main` y cada pull request construyen la imagen Docker en GitHub Actions (`.github/workflows/ci.yml`). El estado aparece en la insignia superior.
 
 ## Puesta en marcha
 
@@ -69,3 +78,7 @@ docker compose logs -f api
 docker compose down
 docker compose up -d
 ```
+
+## Licencia
+
+MIT. Véase `LICENSE`.
