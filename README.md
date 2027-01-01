@@ -1,4 +1,4 @@
-﻿# API CRUD de Libros de Ciencia Ficción (FastAPI + Docker)
+# API CRUD de Libros de Ciencia Ficción (FastAPI + Docker)
 
 ![CI](https://github.com/RaulMartin76/PracticaPontia-Docker-y-virtualizacion/actions/workflows/ci.yml/badge.svg)
 ![License](https://img.shields.io/badge/license-MIT-green)
@@ -68,6 +68,16 @@ curl -X POST http://localhost:8080/libros \
   }'
 ```
 
+
+## Reconstruir tras cambiar el código
+
+```bash
+# Recoger cambios de app/ o del Dockerfile y relanzar
+docker compose up -d --build
+
+# Reconstrucción limpia, sin caché
+docker compose build --no-cache api
+```
 ## Verificación de logs y persistencia
 
 ```bash
